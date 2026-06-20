@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THCS&THPT Hoà Phú</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 255, 204, 0.25), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(0, 102, 255, 0.35), transparent 35%),
+        linear-gradient(135deg, #06131f, #081c2d 45%, #020711);
+      overflow-x: hidden;
+    }
+
+    body.light {
+      color: #102033;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 187, 255, 0.22), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(0, 255, 170, 0.18), transparent 35%),
+        linear-gradient(135deg, #eef8ff, #ffffff, #e8f7ff);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      pointer-events: none;
+      z-index: -3;
+    }
+
+    .orb {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.4;
+      z-index: -2;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      background: #00ffd5;
+      top: 12%;
+      left: 5%;
+    }
+
+    .orb.two {
+      background: #246bff;
+      right: 5%;
+      bottom: 10%;
+      animation-delay: 2s;
+    }
+
+    @keyframes floatOrb {
+      from {
+        transform: translateY(0) scale(1);
+      }
+      to {
+        transform: translateY(-45px) scale(1.15);
+      }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 13, 25, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    body.light header {
+      background: rgba(255,255,255,0.75);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00ffd5, #1e78ff);
+      display: grid;
+      place-items: center;
+      color: #00131f;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(0, 255, 213, 0.45);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 14px;
+      opacity: 0.85;
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: #00ffd5;
+    }
+
+    .theme-btn {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #00131f;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00ffd5, #52a7ff);
+      box-shadow: 0 0 22px rgba(0,255,213,0.3);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 7% 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .badge {
+      width: fit-content;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #8fffea;
+      font-weight: 700;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    body.light .badge {
+      background: rgba(0,0,0,0.05);
+      color: #006f88;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #00ffd5, #66aaff, #ffffff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 720px;
+      opacity: 0.85;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      animation: fadeUp 1.4s ease both;
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      color: #00131f;
+      background: linear-gradient(135deg, #00ffd5, #4ca3ff);
+      box-shadow: 0 18px 40px rgba(0, 255, 213, 0.22);
+    }
+
+    .btn-secondary {
+      color: inherit;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    body.light .btn-secondary {
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .school-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.32);
+      animation: cardFloat 4s ease-in-out infinite alternate;
+    }
+
+    body.light .school-card {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    @keyframes cardFloat {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-16px);
+      }
+    }
+
+    .school-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, #00ffd5, transparent, #4ca3ff);
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    .card-top {
+      height: 210px;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-top::after {
+      content: "HOÀ PHÚ";
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      font-size: 34px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 2px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    body.light .mini-stat {
+      background: rgba(0,0,0,0.04);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 24px;
+      color: #00ffd5;
+    }
+
+    .mini-stat span {
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      margin-bottom: 38px;
+      max-width: 780px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      opacity: 0.8;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-card {
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.085);
+      border: 1px solid rgba(255,255,255,0.13);
+      backdrop-filter: blur(18px);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light .info-card {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .info-card::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      background: #00ffd5;
+      filter: blur(55px);
+      opacity: 0;
+      right: -30px;
+      top: -30px;
+      transition: 0.3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,255,213,0.45);
+    }
+
+    .info-card:hover::before {
+      opacity: 0.35;
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(0,255,213,0.25), rgba(76,163,255,0.25));
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .info-card h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .info-card p,
+    .info-card li {
+      opacity: 0.82;
+      line-height: 1.75;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+    }
+
+    .classes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .class-box {
+      padding: 18px;
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: 0.25s;
+      cursor: pointer;
+    }
+
+    body.light .class-box {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .class-box:hover {
+      transform: translateY(-8px) scale(1.03);
+      background: linear-gradient(135deg, rgba(0,255,213,0.22), rgba(76,163,255,0.22));
+      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+    }
+
+    .class-box strong {
+      display: block;
+      color: #00ffd5;
+      font-size: 22px;
+      margin-bottom: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    body.light table {
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 17px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    body.light th,
+    body.light td {
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    th {
+      background: rgba(0,255,213,0.15);
+      color: #8fffea;
+    }
+
+    body.light th {
+      color: #006f88;
+    }
+
+    tr:hover td {
+      background: rgba(0,255,213,0.06);
+    }
+
+    .upload-panel {
+      padding: 36px;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(0,255,213,0.13), rgba(76,163,255,0.12)),
+        rgba(255,255,255,0.07);
+      border: 1px dashed rgba(0,255,213,0.5);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: translateX(-100%);
+      animation: shine 4s infinite;
+    }
+
+    @keyframes shine {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .upload-panel h3 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .upload-panel p {
+      opacity: 0.82;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .upload-box {
+      display: none;
+    }
+
+    .progress-wrap {
+      display: none;
+      margin-top: 22px;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(135deg, #00ffd5, #4ca3ff);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      min-width: 310px;
+      max-width: 420px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(3, 13, 25, 0.88);
+      color: #fff;
+      border: 1px solid rgba(0,255,213,0.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(18px);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: 0.35s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(#00ffd5, #4ca3ff);
+    }
+
+    .time-item {
+      position: relative;
+      margin-bottom: 24px;
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    body.light .time-item {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .time-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #00ffd5;
+      box-shadow: 0 0 18px #00ffd5;
+    }
+
+    footer {
+      padding: 38px 7%;
+      text-align: center;
+      opacity: 0.75;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .hero,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .classes {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 5%;
+      }
+
+      .hero,
+      section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .classes {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      th, td {
+        font-size: 13px;
+        padding: 12px;
+      }
+
+      .toast {
+        left: 14px;
+        right: 14px;
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">HP</div>
+      <div>
+        <div>THCS&THPT Hoà Phú</div>
+        <small style="opacity:.7">Trang thông tin trường học</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#tongquan">Tổng quan</a>
+      <a href="#coso">Cơ sở</a>
+      <a href="#lop">Lớp học</a>
+      <a href="#giaovien">Giáo viên</a>
+      <a href="#upload">Upload</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">Đổi nền</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge">Cổng giới thiệu thông tin nhà trường</div>
+
+        <h1>
+          Trường <span>THCS&THPT Hoà Phú</span>
+        </h1>
+
+        <p>
+          Website giới thiệu thông tin tổng quan, hệ thống lớp học, đội ngũ giáo viên,
+          hoạt động giáo dục và các mục dữ liệu đang được cập nhật của Trường THCS&THPT Hoà Phú.
+          Những thông tin chưa có dữ liệu xác minh được ghi rõ là “Đang xác định...”.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tongquan">Khám phá thông tin</a>
+          <a class="btn btn-secondary" href="#upload">Tải lên thông tin</a>
+        </div>
+      </div>
+
+      <div class="school-card">
+        <div class="card-top"></div>
+
+        <h2 style="margin-bottom: 12px;">Hồ sơ nhà trường</h2>
+        <p style="line-height:1.7; opacity:.82; margin-bottom:20px;">
+          Tên trường: THCS&THPT Hoà Phú<br>
+          Địa chỉ: Đang xác định...<br>
+          Đơn vị quản lý: Đang xác định...<br>
+          Trạng thái dữ liệu: Đang cập nhật...
+        </p>
+
+        <div class="stat-row">
+          <div class="mini-stat">
+            <strong>15</strong>
+            <span>Lớp hiển thị</span>
+          </div>
+
+          <div class="mini-stat">
+            <strong>GV</strong>
+            <span>Đang xác định</span>
+          </div>
+
+          <div class="mini-stat">
+            <strong>HS</strong>
+            <span>Đang xác định</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tongquan">
+      <div class="section-title reveal">
+        <h2>Tổng quan nhà trường</h2>
+        <p>
+          Khu vực này trình bày các thông tin giới thiệu chung. Dữ liệu nào chưa được cung cấp
+          sẽ giữ nguyên trạng thái “Đang xác định...” để tránh ghi sai thông tin.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="info-card reveal">
+          <div class="icon">🏫</div>
+          <h3>Thông tin trường</h3>
+          <p>
+            Tên đầy đủ: Trường THCS&THPT Hoà Phú.<br>
+            Loại hình: Trường phổ thông có cấp THCS và THPT.<br>
+            Năm học hiện tại: Đang xác định...
+          </p>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="icon">🎓</div>
+          <h3>Mục tiêu giáo dục</h3>
+          <p>
+            Xây dựng môi trường học tập kỷ luật, thân thiện, hiện đại;
+            chú trọng năng lực tự học, đạo đức, kỹ năng sống và định hướng tương lai cho học sinh.
+          </p>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="icon">📌</div>
+          <h3>Thông tin chi tiết</h3>
+          <p>
+            Hiệu trưởng: Đang xác định...<br>
+            Phó hiệu trưởng: Đang xác định...<br>
+            Văn phòng: Đang xác định...<br>
+            Liên hệ: Đang xác định...
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="coso">
+      <div class="section-title reveal">
+        <h2>Cơ sở vật chất & hoạt động</h2>
+        <p>
+          Các mục dưới đây được thiết kế theo dạng hồ sơ giới thiệu chuyên nghiệp.
+          Khi có dữ liệu thật, chỉ cần thay phần “Đang xác định...” trong code.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="info-card reveal">
+          <div class="icon">🧪</div>
+          <h3>Cơ sở vật chất</h3>
+          <ul>
+            <li>Phòng học: Đang xác định...</li>
+            <li>Phòng bộ môn: Đang xác định...</li>
+            <li>Thư viện: Đang xác định...</li>
+            <li>Sân thể thao: Đang xác định...</li>
+            <li>Phòng tin học: Đang xác định...</li>
+          </ul>
+        </div>
+
+        <div class="info-card reveal">
+          <div class="icon">⚡</div>
+          <h3>Hoạt động nổi bật</h3>
+          <ul>
+            <li>Hoạt động Đoàn - Đội: Đang xác định...</li>
+            <li>Cuộc thi học sinh giỏi: Đang xác định...</li>
+            <li>Hoạt động văn nghệ - thể thao: Đang xác định...</li>
+            <li>Hoạt động trải nghiệm: Đang xác định...</li>
+            <li>Hoạt động hướng nghiệp: Đang xác định...</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="lop">
+      <div class="section-title reveal">
+        <h2>Danh sách lớp học</h2>
+        <p>
+          Danh sách lớp theo yêu cầu: khối 10 gồm 10A1-10A4, khối 11 gồm 11B1-11B5,
+          khối 12 gồm 12C1-12C5.
+        </p>
+      </div>
+
+      <div class="classes reveal">
+        <div class="class-box"><strong>10A1</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>10A2</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>10A3</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>10A4</strong><span>GVCN: Đang xác định...</span></div>
+
+        <div class="class-box"><strong>11B1</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>11B2</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>11B3</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>11B4</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>11B5</strong><span>GVCN: Đang xác định...</span></div>
+
+        <div class="class-box"><strong>12C1</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>12C2</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>12C3</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>12C4</strong><span>GVCN: Đang xác định...</span></div>
+        <div class="class-box"><strong>12C5</strong><span>GVCN: Đang xác định...</span></div>
+      </div>
+    </section>
+
+    <section id="giaovien">
+      <div class="section-title reveal">
+        <h2>Giáo viên chủ nhiệm & giáo viên bộ môn</h2>
+        <p>
+          Bảng này để cập nhật dữ liệu giáo viên. Hiện các tên giáo viên đang để trạng thái
+          “Đang xác định...” theo đúng yêu cầu.
+        </p>
+      </div>
+
+      <div class="reveal" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Lớp</th>
+              <th>Giáo viên chủ nhiệm</th>
+              <th>Giáo viên bộ môn</th>
+              <th>Thông tin chi tiết</th>
+            </tr>
+          </thead>
+
+          <tbody id="teacherTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="upload">
+      <div class="section-title reveal">
+        <h2>Upload thông tin toàn trường</h2>
+        <p>
+          Nút upload này mô phỏng chức năng tải lên dữ liệu. Khi bấm vào sẽ hiện thông báo
+          “Đang tải lên thông tin toàn trường...”.
+        </p>
+      </div>
+
+      <div class="upload-panel reveal">
+        <h3>Trung tâm cập nhật dữ liệu</h3>
+        <p>
+          Tải lên danh sách lớp, giáo viên, hoạt động, cơ sở vật chất hoặc thông tin toàn trường.
+          Bản hiện tại chỉ mô phỏng giao diện, chưa kết nối máy chủ.
+        </p>
+
+        <input class="upload-box" id="fileInput" type="file" />
+        <button class="btn btn-primary" onclick="startUpload()">Upload thông tin toàn trường</button>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p id="uploadText" style="margin-top:18px; display:none;">
+          Đang tải lên thông tin toàn trường...
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title reveal">
+        <h2>Dòng cập nhật dữ liệu</h2>
+        <p>
+          Khu vực này dùng để hiển thị lịch sử cập nhật, trạng thái xác minh và tiến độ hoàn thiện hồ sơ trường.
+        </p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="time-item">
+          <h3>Khởi tạo giao diện</h3>
+          <p>Trạng thái: Hoàn thành bố cục website.</p>
+        </div>
+
+        <div class="time-item">
+          <h3>Cập nhật danh sách lớp</h3>
+          <p>Trạng thái: Đã thêm 10A1-10A4, 11B1-11B5, 12C1-12C5.</p>
+        </div>
+
+        <div class="time-item">
+          <h3>Cập nhật giáo viên</h3>
+          <p>Trạng thái: Đang xác định...</p>
+        </div>
+
+        <div class="time-item">
+          <h3>Cập nhật thông tin chi tiết</h3>
+          <p>Trạng thái: Đang xác định...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Trang giới thiệu thông tin Trường THCS&THPT Hoà Phú.  
+    Đây là giao diện mẫu, không phải website chính thức của trường.
+  </footer>
+
+  <div class="toast" id="toast">
+    Đang tải lên thông tin toàn trường...
+  </div>
+
+  <script>
+    const classes = [
+      "10A1", "10A2", "10A3", "10A4",
+      "11B1", "11B2", "11B3", "11B4", "11B5",
+      "12C1", "12C2", "12C3", "12C4", "12C5"
+    ];
+
+    const teacherTable = document.getElementById("teacherTable");
+
+    classes.forEach(className => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td><strong>${className}</strong></td>
+        <td>Đang xác định...</td>
+        <td>Đang xác định...</td>
+        <td>Đang xác định...</td>
+      `;
+
+      teacherTable.appendChild(row);
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function startUpload() {
+      const fileInput = document.getElementById("fileInput");
+      const progressWrap = document.getElementById("progressWrap");
+      const progressBar = document.getElementById("progressBar");
+      const uploadText = document.getElementById("uploadText");
+
+      showToast("Đang tải lên thông tin toàn trường...");
+
+      progressWrap.style.display = "block";
+      uploadText.style.display = "block";
+      progressBar.style.width = "0%";
+
+      let progress = 0;
+
+      const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 12) + 8;
+
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(timer);
+
+          setTimeout(() => {
+            showToast("Thông tin toàn trường đang chờ xác nhận...");
+            uploadText.textContent = "Thông tin toàn trường đang chờ xác nhận...";
+          }, 350);
+        }
+
+        progressBar.style.width = progress + "%";
+      }, 230);
+
+      fileInput.click();
+    }
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+
+      revealElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 90) {
+          element.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+
+    document.querySelectorAll(".class-box").forEach(box => {
+      box.addEventListener("click", () => {
+        const className = box.querySelector("strong").textContent;
+        showToast(`Đang mở thông tin lớp ${className}...`);
+      });
+    });
+  </script>
+</body>
+</html>
